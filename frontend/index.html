@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CivicPulse | Government Accountability Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--surface);
+        color: var(--on-surface);
+        font-family: var(--font-family);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Layout */
+    .container {
+        max-w-width: 960px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    /* Header */
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: var(--surface-container-lowest);
+        border-bottom: 1px solid var(--outline-variant);
+        padding: 0.75rem 1rem;
+    }
+    @media (min-width: 1024px) { .header { padding: 0.75rem 10rem; } }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 2rem; }
+    .logo { display: flex; align-items: center; gap: 1rem; color: var(--primary); }
+    .logo svg { width: 1.5rem; height: 1.5rem; }
+    .logo h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+    
+    .nav { display: none; align-items: center; gap: 2.25rem; }
+    @media (min-width: 768px) { .nav { display: flex; } }
+    .nav a { font-size: 0.875rem; font-weight: 500; text-decoration: none; color: inherit; transition: color 0.2s; }
+    .nav a:hover { color: var(--secondary); }
+
+    .header-right { display: flex; flex: 1; justify-content: flex-end; gap: 1rem; }
+    @media (min-width: 768px) { .header-right { gap: 2rem; } }
+
+    .search-box {
+        display: none;
+        flex-direction: column;
+        min-width: 10rem;
+        max-width: 16rem;
+        height: 2.5rem;
+    }
+    @media (min-width: 768px) { .search-box { display: flex; } }
+    
+    .search-inner {
+        display: flex;
+        flex: 1;
+        align-items: stretch;
+        border-radius: var(--border-radius);
+        height: 100%;
+        background-color: var(--surface-container-high);
+    }
+    .search-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 1rem;
+        color: var(--on-surface-variant);
+        border-radius: var(--border-radius) 0 0 var(--border-radius);
+    }
+    .search-input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        color: var(--on-surface);
+        padding: 0 1rem 0 0.5rem;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        font-family: inherit;
+        font-size: 1rem;
+        outline: none;
+    }
+    .search-input::placeholder { color: var(--on-surface-variant); }
+
+    .user-actions { display: flex; gap: 0.5rem; }
+    .icon-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: var(--border-radius);
+        background-color: var(--surface-container-high);
+        color: var(--on-surface);
+        border: none;
+        cursor: pointer;
+    }
+
+    /* Main Content */
+    .main-content {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1.5rem 1rem;
+    }
+
+    /* Sector Tiles */
+    .sector-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+    }
+    @media (min-width: 768px) { .sector-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .sector-tile {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--outline-variant);
+        background-color: var(--surface-container-lowest);
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .sector-tile:hover { border-color: var(--primary); }
+    .sector-icon { color: var(--on-surface-variant); }
+    .sector-title { font-size: 1rem; font-weight: 700; line-height: 1.25; }
+    .sector-desc { font-size: 0.875rem; color: var(--on-surface-variant); }
+
+    /* Trending Strip */
+    .trending-section { margin-bottom: 2rem; }
+    .trending-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+    .trending-title { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; }
+    .view-map-link {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--primary);
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    
+    .trending-scroll {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding-bottom: 1rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-snap-type: x mandatory;
+    }
+    .trending-scroll::-webkit-scrollbar { display: none; }
+    
+    .trending-card {
+        flex: none;
+        width: 18rem;
+        background-color: var(--surface-container-lowest);
+        border-radius: var(--border-radius-xl);
+        border: 1px solid var(--outline-variant);
+        overflow: hidden;
+        scroll-snap-align: start;
+    }
+    @media (min-width: 768px) { .trending-card { width: 20rem; } }
+    .trending-img { height: 10rem; width: 100%; background-size: cover; background-position: center; }
+    .trending-body { padding: 1rem; }
+    .trending-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .badge {
+        font-size: 10px;
+        text-transform: uppercase;
+        font-weight: 700;
+        padding: 0.125rem 0.5rem;
+        border-radius: var(--border-radius);
+    }
+    .badge.error { background-color: var(--error); color: var(--on-error); }
+    .badge.warning { background-color: var(--warning); color: #fff; }
+    .meta-text { font-size: 0.75rem; color: var(--on-surface-variant); }
+    .trending-card-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .trending-card-desc {
+        font-size: 0.875rem;
+        color: var(--on-surface-variant);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+        border-top: 1px solid var(--outline-variant);
+        border-bottom: 1px solid var(--outline-variant);
+        margin-bottom: 1.5rem;
+    }
+    @media (min-width: 768px) { .controls-bar { flex-direction: row; } }
+    .controls-left { display: flex; gap: 0.5rem; width: 100%; }
+    @media (min-width: 768px) { .controls-left { width: auto; } }
+    
+    .select-wrapper { position: relative; flex: 1; }
+    @media (min-width: 768px) { .select-wrapper { flex: none; } }
+    .select-wrapper select {
+        appearance: none;
+        background-color: var(--surface-container);
+        color: var(--on-surface);
+        font-size: 0.875rem;
+        font-weight: 700;
+        padding: 0.5rem 2.5rem 0.5rem 1rem;
+        border: none;
+        border-radius: var(--border-radius);
+        width: 100%;
+        font-family: inherit;
+        outline: none;
+    }
+    .select-wrapper select:focus { box-shadow: 0 0 0 2px var(--primary); }
+    .select-icon {
+        position: absolute;
+        right: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: var(--on-surface-variant);
+    }
+    .controls-right { font-size: 0.875rem; font-weight: 500; color: var(--on-surface-variant); }
+
+    /* Issue Feed */
+    .issue-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .issue-card {
+        background-color: var(--surface-container-lowest);
+        border-radius: var(--border-radius-xl);
+        border: 1px solid var(--outline-variant);
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .issue-header { display: flex; align-items: center; padding: 1rem; gap: 0.75rem; }
+    .avatar { width: 2.5rem; height: 2.5rem; border-radius: var(--border-radius-full); background-size: cover; background-color: var(--surface-container-high); }
+    .author-info { display: flex; flex-direction: column; }
+    .author-name { font-size: 0.875rem; font-weight: 700; color: var(--on-surface); }
+    .author-meta { font-size: 0.75rem; color: var(--on-surface-variant); }
+    .more-btn { margin-left: auto; background: none; border: none; color: var(--on-surface-variant); cursor: pointer; }
+
+    .issue-media { position: relative; }
+    .issue-img { width: 100%; aspect-ratio: 1/1; background-size: cover; background-position: center; }
+    .status-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.375rem 0.75rem;
+        border-radius: var(--border-radius);
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    .status-badge.error { background-color: var(--error); color: var(--on-error); }
+    .status-badge.warning { background-color: var(--warning); color: #fff; }
+    .status-badge .material-symbols-outlined { font-size: 0.875rem; }
+
+    .issue-body { padding: 1rem; }
+    .issue-category { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--on-surface-variant); margin-bottom: 0.5rem; }
+    .issue-title { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .issue-desc { font-size: 0.875rem; color: var(--on-surface-variant); line-height: 1.625; margin-bottom: 1rem; }
+
+    .issue-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--outline-variant);
+        padding-top: 1rem;
+    }
+    .action-group { display: flex; align-items: center; gap: 1.5rem; }
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: none;
+        border: none;
+        color: var(--on-surface-variant);
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    .action-btn:hover { color: var(--primary); }
+    .action-btn.active { color: var(--on-surface); }
+    .action-btn span:not(.material-symbols-outlined) { font-size: 0.875rem; font-weight: 700; }
+    
+    .track-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--primary);
+        font-size: 0.875rem;
+        font-weight: 700;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+    .track-btn .material-symbols-outlined { font-size: 0.875rem; }
+
+    .comments-section {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    .comments-section.open { max-height: 500px; }
+    .comments-inner {
+        padding-top: 1rem;
+        margin-top: 1rem;
+        border-top: 1px solid var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .comment { display: flex; gap: 0.75rem; }
+    .comment-avatar { width: 2rem; height: 2rem; border-radius: var(--border-radius-full); background-color: var(--surface-container-high); flex-shrink: 0; }
+    .comment-body { flex: 1; background-color: var(--surface-container); padding: 0.75rem; border-radius: var(--border-radius); }
+    .comment-author { font-size: 0.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .comment-time { font-weight: 400; color: var(--on-surface-variant); margin-left: 0.5rem; }
+    .official-badge { background-color: var(--secondary-container); color: var(--on-secondary-container); font-size: 10px; padding: 0 0.25rem; border-radius: var(--border-radius); margin-left: 0.25rem; }
+    .comment-text { font-size: 0.875rem; }
+
+    .comment-input-area { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+    .comment-input {
+        flex: 1;
+        border: none;
+        background-color: var(--surface-container);
+        border-radius: var(--border-radius-full);
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-family: inherit;
+        outline: none;
+    }
+    .comment-input:focus { box-shadow: 0 0 0 1px var(--primary); }
+    .send-btn { background: none; border: none; color: var(--primary); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    /* FAB */
+    .fab {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        border-radius: var(--border-radius-full);
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+        z-index: 50;
+        transition: transform 0.2s;
+    }
+    .fab:hover { transform: scale(1.05); }
+    .fab .material-symbols-outlined { font-size: 1.875rem; }
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-inner">
+<div class="header-left">
+<div class="logo">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+<h2>CivicPulse</h2>
+</div>
+<nav class="nav">
+<a href="#"><br/></a>
+<a href="#"><br/></a>
+<a href="#"><br/></a>
+</nav>
+</div>
+<div class="header-right">
+<label class="search-box">
+<div class="search-inner">
+<div class="search-icon">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="search-input" placeholder="Search issues..." value=""/>
+</div>
+</label>
+<div class="user-actions">
+<button class="icon-btn">
+<a href="Profile/profile.html">
+<span class="material-symbols-outlined">account_circle</span>
+</a>
+</button>
+</div>
+</div>
+</header>
+<main class="main-content">
+<div class="sector-grid">
+<div class="sector-tile">
+<div class="sector-icon">
+<span class="material-symbols-outlined">🛣️</span>
+</div>
+<div>
+<h2 class="sector-title">Roads</h2>
+<p class="sector-desc">14 active issues</p>
+</div>
+</div>
+<div class="sector-tile">
+<div class="sector-icon">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<h2 class="sector-title">Electricity</h2>
+<p class="sector-desc">9 active issues</p>
+</div>
+</div>
+<div class="sector-tile">
+<div class="sector-icon">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div>
+<h2 class="sector-title">Water</h2>
+<p class="sector-desc">6 active issues</p>
+</div>
+</div>
+<div class="sector-tile">
+<div class="sector-icon">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<div>
+<h2 class="sector-title">Sanitation</h2>
+<p class="sector-desc">11 active issues</p>
+</div>
+</div>
+</div>
+<section class="trending-section">
+<div class="trending-header">
+<h3 class="trending-title">Trending High-Priority</h3>
+<a class="view-map-link" href="#">View Map <span class="material-symbols-outlined">map</span></a>
+</div>
+<div class="trending-scroll">
+<div class="trending-card">
+<div class="trending-img" data-alt="A photograph of a decaying concrete bridge over a muddy river. The structure shows visible cracks and rusted rebar, illuminated by harsh midday sun highlighting the structural hazards. The style is raw documentary photography with a high-contrast, serious tone." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCmR6Hl4hrJyAN-h1PE09GOINSZ2OXVi6B5Q-lXB2FL9IStWl7nTaRc5N15XGirSbE107VddGbYWfsIW_WGs1Pcw7cCOOsLifdBg3GCHxrAqrtTdvqXLPrfd6j87iDDN4oQItFgM06iuT5DhfnCykK8TK3-6dw20M6mpdiElDZGf9snT5l0Wk0IL3jU8qLsqEAAeWnZCsJqWTK9aejzOw7j_HITxu47Z5Hbt1sirMdrcOZwdsJOIA");'></div>
+<div class="trending-body">
+<div class="trending-meta">
+<span class="badge error">High Priority</span>
+<span class="meta-text">Bridge Safety</span>
+</div>
+<h4 class="trending-card-title">Central Bridge Structural Risk</h4>
+<p class="trending-card-desc">Reported by 452 citizens this week.</p>
+</div>
+</div>
+<div class="trending-card">
+<div class="trending-img" data-alt="A dense urban area at twilight with flickering streetlights and visible electrical transformers on poles. Some areas are plunged into deep shadow, suggesting a power outage. The lighting is cinematic with deep blue and orange hues, creating an atmosphere of urgency." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuApsyhYrlwn5wrHo0yLSlCvV83r26yfV35w40Zj0_CaDAWEokIU5_5r49asYjY_B68Thhr_AgwcdLEdqNR69aUaL048Q4rsu_87epZzhK0DlAFIsz9_2CRz3eLhGkMY4Sv094u-XWVYqmAfORjQXbin_-MIEIMkQK2vliilCuMnWhJ4L-zKVG0USoh1Y7FZ0TAqZXP73Bm302wdaF8vjqKCNT7x6vI06fZCa7RgPPIRNxlcURh7Ng");'></div>
+<div class="trending-body">
+<div class="trending-meta">
+<span class="badge error">Critical</span>
+<span class="meta-text">Grid Overload</span>
+</div>
+<h4 class="trending-card-title">Substation 4B Overload</h4>
+<p class="trending-card-desc">Frequent blackouts reported in Sector 12.</p>
+</div>
+</div>
+<div class="trending-card">
+<div class="trending-img" data-alt="Dry cracked earth in a public park next to a dormant water fountain. People are seen in the background carrying plastic containers near a water truck. The scene is bright and dusty, conveying a severe water shortage in a modern city." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRfLWG6szZ7QkYNhODmmYWbBPKcBChtkBqbAOx0wdUMoZiHnmRUaYdBNjQUcH1KmAHpVYKDWdTHJYbnwNK_LfeojhJy9ajAxdGeg_EGJW7AxfHj-0qi8JB-jEDQNPbP-pcWCHmENGdwuC2e86N1m_mPPrM3oRZOql6dkpNm3hmAPjqwRcw3TODzaF9v-nmd4_obWTGQRa_gjF-RMofWXvc7Cvnc5q1KYmhKXTf-SpZegTEjYrx1w");'></div>
+<div class="trending-body">
+<div class="trending-meta">
+<span class="badge warning">Urgent</span>
+<span class="meta-text">Water Supply</span>
+</div>
+<h4 class="trending-card-title">East District Water Shortage</h4>
+<p class="trending-card-desc">Maintenance delay exceeded by 12 days.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="controls-bar">
+<div class="controls-left">
+<div class="select-wrapper">
+<select>
+<option>Sort: Trending</option>
+<option>Sort: Newest</option>
+<option>Sort: Oldest</option>
+</select>
+<span class="material-symbols-outlined select-icon">expand_more</span>
+</div>
+<div class="select-wrapper">
+<select>
+<option>Filter: All Categories</option>
+<option>Roads</option>
+<option>Electricity</option>
+<option>Water</option>
+<option>Sanitation</option>
+</select>
+<span class="material-symbols-outlined select-icon">filter_list</span>
+</div>
+</div>
+<p class="controls-right">Showing 124 citizen reports</p>
+</div>
+<div class="issue-feed" id="issue-feed">
+<div class="issue-card">
+<div class="issue-header">
+<div class="avatar" data-alt="A professional headshot of a concerned citizen, a woman in her 40s with a neutral, serious expression. Soft studio lighting, minimalist background. The style is clean, sharp, and authentic." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxBuRwn6o2bpWT3dmm7CdxuC0UFbvfV9H1bHKu5S7Eu098HnItJt34RR1x-Cv6BdYYZfJstvmOseRRUcpA4ogNW4zFxxpxTFUOacN7ecqc6k5g1T2yQAn1A-6Cqx7WhH-zhbGZrT_7QkG30H5ZiznRwHGRRKbXle6XmdzaSH0ANlVaiZjAZv0k2c_bKfZXcodDwcOoudTmle_lvuhK7mt2UUQYrNY7zCVXha1WITJqRj8jEh2bGQ");'></div>
+<div class="author-info">
+<p class="author-name">Elena Rodriguez</p>
+<p class="author-meta">Reported in North Hill • 2h ago</p>
+</div>
+<button class="more-btn"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="issue-media">
+<div class="issue-img" data-alt="A wide, deep pothole in the middle of a busy residential street, filled with murky rainwater. The surrounding asphalt is crumbling. The lighting is overcast, emphasizing the grey, neglected state of the infrastructure." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAaVft3N-qRQfNK7YxMrS4SCM8byqxHi_Y_ho0nnOzmOjxCIGFUWgQyaFLMMDaHhbQ10ihC_PfNwefhlyXq9jklR2RhMzUBaj_NZ9F-RGSaUwriHFrk37u8-FIdW0YbrQBLNhyA-uDsq3J4JXHYsBGO0hQKnagTs5NgmdDCZayJOFnRCRWhlwW5XVKZlPyjFkNduBW5NB268j30A8mgbGawGdbZecir1snsoGYIYH5EtOT_QK7MsQ");'></div>
+<div class="status-badge error">
+<span class="material-symbols-outlined">schedule</span> 45d neglected
+                </div>
+</div>
+<div class="issue-body">
+<div class="issue-category">Roads</div>
+<h3 class="issue-title">Gigantic pothole on 5th Avenue causing tire damage</h3>
+<p class="issue-desc">This pothole has tripled in size since September. Several cars have suffered blown tires this week alone. Despite three official reports, no action has been taken by the municipal works department.</p>
+<div class="issue-actions">
+<div class="action-group">
+<button class="action-btn active">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">thumb_up</span>
+<span>842</span>
+</button>
+<button class="action-btn" onclick="toggleComments('comments-1')">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>24</span>
+</button>
+<button class="action-btn">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<button class="track-btn">Track Progress <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<div class="comments-section" id="comments-1">
+<div class="comments-inner">
+<div class="comment">
+<div class="comment-avatar"></div>
+<div class="comment-body">
+<p class="comment-author">Marcus Thorne <span class="comment-time">1h ago</span></p>
+<p class="comment-text">I live on this block. It's becoming a safety hazard at night because the streetlights are also dim.</p>
+</div>
+</div>
+<div class="comment">
+<div class="comment-avatar"></div>
+<div class="comment-body">
+<p class="comment-author">Public Works Bot <span class="official-badge">OFFICIAL</span></p>
+<p class="comment-text">Report #RW-9921 has been acknowledged and added to the Q4 maintenance schedule.</p>
+</div>
+</div>
+<div class="comment-input-area">
+<input class="comment-input" placeholder="Add a comment..." type="text"/>
+<button class="send-btn"><span class="material-symbols-outlined">send</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="issue-card">
+<div class="issue-header">
+<div class="avatar" data-alt="A portrait of a young man, a student activist, wearing a simple hoodie. Warm sunlight illuminates his face from the side. The image feels personal and community-focused. Modern portraiture style." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBg1ks42dx_lA6tGeE7NtZZs1fH4sB7XTEfFBBJzsmGB5csNzGjypx97ZINbOcg85hF0PyUseASIFBuxnmQxdBIzqyhylQMVci0I6oymUvPTQ9r9OkOkD5kO2CwFhsufGZajRfLQWJ4dR_40aDb1I4pB2s5Go923kJl9K4RPswZisFNbLr-qDSuvjA74beTijWaeHfVp4OHfqoiYzfX7yYg-au4c0dtcBCdTgQOqR31nMA8wGhAdQ");'></div>
+<div class="author-info">
+<p class="author-name">Jordan Lee</p>
+<p class="author-meta">Reported in Waterfront • 1d ago</p>
+</div>
+<button class="more-btn"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="issue-media">
+<div class="issue-img" data-alt="Overflowing metal trash bins in a public park, with bags of refuse scattered on the grass. Seagulls are seen picking at the waste. The background shows a beautiful park contrast against the blight of the garbage. Bright, daylight photography." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAYgc3ankXP6VTNCHoT-ZAEx0gR6Vdsav39Mx14m_-30mLRSdE3KL7eZtX2on5JvHFJQlVXll0Ws10Cz0QTCnt7srvCzsSaw0T4MQLT2mSV70WS6g6N4g34n4k8i2ubK5J9E_7iwMpDR1KIqiGseamWLkr1I2IVVCpwPGgDNFqBiKUoo_Vn98ISsUrtKSVFwOGLSQ1krxaKwwAr8HgcNMDL-vmQFmGdzIHuHlAyRPj2YusVUQ-Ayg");'></div>
+<div class="status-badge warning">
+<span class="material-symbols-outlined">warning</span> 14d moderate neglect
+                </div>
+</div>
+<div class="issue-body">
+<div class="issue-category">Sanitation</div>
+<h3 class="issue-title">Waterfront Park trash collection missed twice</h3>
+<p class="issue-desc">The bins have been overflowing for two weeks. It's attracting pests and smells terrible. This is a high-traffic area for families.</p>
+<div class="issue-actions">
+<div class="action-group">
+<button class="action-btn active">
+<span class="material-symbols-outlined">thumb_up</span>
+<span>312</span>
+</button>
+<button class="action-btn">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>8</span>
+</button>
+<button class="action-btn">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<button class="track-btn">Track Progress <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<button class="fab"><a href="submit.html">
+<span class="material-symbols-outlined">add</span>
+</a></button>
+<footer class="footer">
+<div class="footer-content">
+<div>
+<h2 class="footer-logo">CivicPulse</h2>
+<p class="footer-text">
+                    © 2024 CivicPulse. Empowering transparency and accountability in public infrastructure.
+                </p>
+</div>
+<div class="footer-links">
+<a class="footer-link" href="#">Privacy Policy</a>
+<a class="footer-link" href="#">Terms of Service</a>
+</div></div>
+</footer>
+<script>
+    const issueStore = {
+        issues: [
+            { id: 1, title: 'Central Bridge Structural Risk', category: 'Roads', status: 'prolonged', days: 45 },
+            { id: 2, title: 'Gigantic pothole on 5th Ave', category: 'Roads', status: 'prolonged', days: 45 },
+            { id: 3, title: 'Waterfront Park trash overflow', category: 'Sanitation', status: 'moderate', days: 14 }
+        ],
+        async fetchIssues() {
+            return new Promise(resolve => setTimeout(() => resolve(this.issues), 500));
+        }
+    };
+
+    function toggleComments(id) {
+        const content = document.getElementById(id);
+        if (content.classList.contains('open')) {
+            content.classList.remove('open');
+        } else {
+            content.classList.add('open');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const tiles = document.querySelectorAll('.sector-tile');
+        tiles.forEach(tile => {
+            tile.addEventListener('click', () => {
+                tile.style.transform = 'scale(0.98)';
+                setTimeout(() => tile.style.transform = 'scale(1)', 100);
+            });
+        });
+
+        const trendingStrip = document.querySelector('.trending-scroll');
+        if (trendingStrip) {
+            trendingStrip.addEventListener('wheel', (e) => {
+                if (e.deltaY !== 0) {
+                    e.preventDefault();
+                    trendingStrip.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+        }
+    });
+</script>
+
+</body></html>

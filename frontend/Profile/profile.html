@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CivicPulse - Profile &amp; Account</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<style>
+    :root {
+        --surface: #f7f9fb;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #f2f4f6;
+        --surface-container: #eceef0;
+        --surface-container-high: #e6e8ea;
+        --surface-container-highest: #e0e3e5;
+        --on-surface: #191c1e;
+        --on-surface-variant: #45464d;
+        --primary: #000000;
+        --on-primary: #ffffff;
+        --secondary: #505f76;
+        --secondary-container: #d0e1fb;
+        --on-secondary-container: #54647a;
+        --outline-variant: #c6c6cd;
+        --error: #ba1a1a;
+        --on-error: #ffffff;
+        --warning: #f57c00;
+        
+        --font-family: 'Inter', sans-serif;
+        --border-radius: 0.25rem;
+        --border-radius-xl: 0.5rem;
+        --border-radius-full: 9999px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--surface);
+        color: var(--on-surface);
+        font-family: var(--font-family);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* Header */
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: rgba(247, 249, 251, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--outline-variant);
+        height: 4rem;
+        padding: 0 1rem;
+    }
+    @media (min-width: 768px) { .header { padding: 0 2.5rem; } }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1280px;
+        height: 100%;
+        margin: 0 auto;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+    
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius-full);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    .btn-submit:hover {
+        background-color: var(--on-surface-variant);
+    }
+    .btn-submit .material-symbols-outlined {
+        font-size: 1.25rem;
+    }
+
+    .profile-link {
+        color: var(--on-surface-variant);
+        transition: color 0.2s;
+        display: flex;
+        align-items: center;
+    }
+    .profile-link:hover {
+        color: var(--primary);
+    }
+    .profile-link .material-symbols-outlined {
+        font-size: 1.75rem;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        width: 100%;
+    }
+    @media (min-width: 768px) { .main-content { padding: 2rem 2.5rem; } }
+
+    /* Sections */
+    .section-card {
+        background-color: var(--surface-container-lowest);
+        border: 1px solid var(--outline-variant);
+        border-radius: 0.75rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* Account Header */
+    .account-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .avatar-large {
+        width: 6rem;
+        height: 6rem;
+        border-radius: var(--border-radius-full);
+        background-color: var(--surface-container);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--outline-variant);
+    }
+    .avatar-large .material-symbols-outlined {
+        font-size: 3rem;
+        color: var(--on-surface-variant);
+    }
+
+    .account-header-inner {
+        max-width: 28rem;
+        width: 100%;
+    }
+
+    .account-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .account-subtitle {
+        font-size: 1rem;
+        color: var(--on-surface-variant);
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius);
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+        background-color: var(--on-surface-variant);
+    }
+    .btn-primary:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--surface-container-lowest), 0 0 0 4px var(--primary);
+    }
+
+    .signup-text {
+        font-size: 0.875rem;
+        color: var(--on-surface-variant);
+        margin-top: 0.5rem;
+        text-align: center;
+    }
+    .signup-link {
+        color: var(--primary);
+        text-decoration: underline;
+        font-weight: 700;
+        transition: color 0.2s;
+    }
+    .signup-link:hover {
+        color: var(--on-surface-variant);
+    }
+
+    /* Login Form */
+    .hidden {
+        display: none !important;
+    }
+
+    .login-form-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .login-form-inner {
+        width: 100%;
+        max-width: 28rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-group:last-of-type {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--border-radius);
+        background-color: var(--surface-container-lowest);
+        font-family: inherit;
+        font-size: 1rem;
+        color: var(--on-surface);
+    }
+    .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 1px var(--primary);
+    }
+    .form-input::placeholder {
+        color: var(--on-surface-variant);
+    }
+
+    /* About Section */
+    .about-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .about-grid {
+        display: grid;
+        gap: 2rem;
+    }
+    @media (min-width: 768px) {
+        .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .about-content-block {
+        margin-bottom: 1rem;
+    }
+    .about-subtitle {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+    }
+    .about-text {
+        font-size: 1rem;
+        color: var(--on-surface-variant);
+        line-height: 1.5;
+    }
+
+    .legend-box {
+        background-color: var(--surface-container);
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--outline-variant);
+    }
+    .legend-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .legend-dot {
+        width: 1rem;
+        height: 1rem;
+        border-radius: var(--border-radius-full);
+        border: 1px solid var(--outline-variant);
+        flex-shrink: 0;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .legend-dot.green { background-color: #16a34a; }
+    .legend-dot.yellow { background-color: #eab308; }
+    .legend-dot.orange { background-color: #f97316; }
+    .legend-dot.red { background-color: var(--error); }
+    
+    .legend-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--on-surface);
+    }
+    .legend-label.red-text {
+        color: var(--error);
+    }
+    .legend-desc {
+        font-size: 0.875rem;
+        color: var(--on-surface-variant);
+        margin-left: auto;
+    }
+
+    /* Footer */
+    .footer {
+        background-color: var(--surface-container-lowest);
+        border-top: 1px solid var(--outline-variant);
+        padding: 2.5rem 1rem;
+    }
+    @media (min-width: 768px) { .footer { padding: 2.5rem 2.5rem; } }
+
+    .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+    @media (min-width: 768px) {
+        .footer-inner { flex-direction: row; }
+    }
+
+    .footer-brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+    .footer-copy {
+        font-size: 0.875rem;
+        color: var(--on-surface-variant);
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    @media (min-width: 768px) {
+        .footer-links { flex-direction: row; gap: 2rem; }
+    }
+    .footer-link {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        text-decoration: underline;
+        transition: color 0.2s;
+    }
+    .footer-link:hover {
+        color: var(--primary);
+    }
+</style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+<div class="header-inner">
+<div class="logo"><a href="../index.html">CivicPulse</a></div>
+<div class="header-right">
+<button class="btn-submit">
+<span class="material-symbols-outlined">add</span>
+<a href="../submit.html">Submit</a>
+</button>
+<a class="profile-link" href="#">
+<a href="profile.html">
+<span class="material-symbols-outlined">account_circle</span>
+</a>
+</div>
+</div>
+</header>
+<main class="main-content">
+<!-- Account Header -->
+<section class="section-card account-header">
+<div class="avatar-large">
+<span class="material-symbols-outlined"><a href="profile.html">account_circle</a></span>
+</div>
+<div class="account-header-inner">
+<h1 class="account-title">You're not logged in</h1>
+<p class="account-subtitle">Log in to post, upvote, comment, and save issues.</p>
+<button class="btn-primary" onclick="document.getElementById('login-form-section').classList.toggle('hidden')">
+                Log in
+            </button>
+<p class="signup-text">Don't have an account? <a class="signup-link" href="SignUp.html">Sign up</a></p>
+</div>
+</section>
+<!-- Login Form Section -->
+<section class="section-card login-form-section hidden" id="login-form-section">
+<div class="login-form-inner">
+<div class="form-group">
+<input class="form-input" placeholder="Email" type="email"/>
+</div>
+<div class="form-group">
+<input class="form-input" placeholder="Password" type="password"/>
+</div>
+<button class="btn-primary" onclick="window.location.href='{{DATA:SCREEN:SCREEN_6}}'" style="margin-bottom: 1rem;">Log in</button>
+<p class="signup-text">
+                Don't have an account? <a class="signup-link" href="SignUp.html">Sign up</a>
+</p>
+</div>
+</section>
+<!-- About Section -->
+<section class="section-card">
+<h2 class="about-title">About CivicPulse</h2>
+<div class="about-grid">
+<div>
+<div class="about-content-block">
+<h3 class="about-subtitle">Our Mission</h3>
+<p class="about-text">
+                        CivicPulse is dedicated to empowering transparency and unwavering accountability in public infrastructure. We believe in providing a clear, objective platform for citizens to report, track, and resolve local issues.
+                    </p>
+</div>
+<div class="about-content-block" style="margin-bottom: 0;">
+<h3 class="about-subtitle">Resolution Logic</h3>
+<p class="about-text">
+                        Issues are escalated based on community engagement and time unresolved. Our data-driven approach ensures critical infrastructure needs are highlighted clearly to local authorities.
+                    </p>
+</div>
+</div>
+<div class="legend-box">
+<h3 class="about-subtitle" style="margin-bottom: 1rem;">Status Legend</h3>
+<ul class="legend-list">
+<li class="legend-item">
+<span class="legend-dot green"></span>
+<span class="legend-label">Green: Solved</span>
+<span class="legend-desc">Issue closed.</span>
+</li>
+<li class="legend-item">
+<span class="legend-dot yellow"></span>
+<span class="legend-label">Yellow: Recent</span>
+<span class="legend-desc">&lt; 7 days old.</span>
+</li>
+<li class="legend-item">
+<span class="legend-dot orange"></span>
+<span class="legend-label">Orange: Moderate</span>
+<span class="legend-desc">7-30 days old.</span>
+</li>
+<li class="legend-item">
+<span class="legend-dot red"></span>
+<span class="legend-label red-text">Red: Prolonged</span>
+<span class="legend-desc">&gt; 30 days old.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-inner">
+<div>
+<h2 class="footer-brand">CivicPulse</h2>
+<p class="footer-copy">
+                © 2024 CivicPulse. Empowering transparency and accountability in public infrastructure.
+            </p>
+</div>
+<div class="footer-links">
+<a class="footer-link" href="#">Privacy Policy</a>
+<a class="footer-link" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,89 @@
+:root {
+        --surface: #f7f9fb;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #f2f4f6;
+        --surface-container: #eceef0;
+        --surface-container-high: #e6e8ea;
+        --surface-container-highest: #e0e3e5;
+        --on-surface: #191c1e;
+        --on-surface-variant: #45464d;
+        --primary: #000000;
+        --on-primary: #ffffff;
+        --secondary: #505f76;
+        --secondary-container: #d0e1fb;
+        --on-secondary-container: #54647a;
+        --outline-variant: #c6c6cd;
+        --error: #ba1a1a;
+        --on-error: #ffffff;
+        --warning: #f57c00;
+        
+        --font-family: 'Inter', sans-serif;
+        --border-radius: 0.25rem;
+        --border-radius-xl: 0.5rem;
+        --border-radius-full: 9999px;
+    }
+
+/* Footer */
+.footer {
+  background-color: var(--surface-container-lowest);
+  border-top: 1px solid var(--outline-variant);
+  width: 100%;
+  margin-top: auto;
+}
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .footer-content {
+    padding: 40px 40px;
+    flex-direction: row;
+  }
+}
+
+.footer-logo {
+  font-size: var(--headline-md-size);
+  line-height: var(--headline-md-line-height);
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.footer-text {
+  font-size: var(--body-md-size);
+  line-height: var(--body-md-line-height);
+  color: var(--on-surface-variant);
+  max-width: 384px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .footer-links {
+    margin-top: 0;
+  }
+}
+
+.footer-link {
+  font-size: var(--label-sm-size);
+  line-height: var(--label-sm-line-height);
+  letter-spacing: var(--label-sm-letter-spacing);
+  font-weight: var(--label-sm-weight);
+  color: var(--on-surface-variant);
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--primary);
+}

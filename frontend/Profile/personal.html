@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CivicPulse - Profile &amp; Account</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+        --surface: #f7f9fb;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #f2f4f6;
+        --surface-container: #eceef0;
+        --surface-container-high: #e6e8ea;
+        --surface-container-highest: #e0e3e5;
+        --on-surface: #191c1e;
+        --on-surface-variant: #45464d;
+        --primary: #000000;
+        --on-primary: #ffffff;
+        --secondary: #505f76;
+        --secondary-container: #d0e1fb;
+        --on-secondary-container: #54647a;
+        --outline-variant: #c6c6cd;
+        --error: #ba1a1a;
+        --on-error: #ffffff;
+        --warning: #f57c00;
+        
+        --font-family: 'Inter', sans-serif;
+        --border-radius: 0.25rem;
+        --border-radius-xl: 0.75rem;
+        --border-radius-full: 9999px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--surface);
+        color: var(--on-surface);
+        font-family: var(--font-family);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* Header */
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: rgba(247, 249, 251, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--outline-variant);
+        height: 4rem;
+        padding: 0 1rem;
+    }
+    @media (min-width: 768px) { .header { padding: 0 2.5rem; } }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        max-width: 1280px;
+        height: 100%;
+        margin: 0 auto;
+    }
+
+    .back-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--primary);
+        transition: color 0.2s;
+    }
+    .back-link:hover {
+        color: var(--on-surface-variant);
+    }
+    .back-link .material-symbols-outlined {
+        font-size: 1.25rem;
+        transition: transform 0.2s;
+    }
+    .back-link:hover .material-symbols-outlined {
+        transform: translateX(-0.25rem);
+    }
+    .back-link span:not(.material-symbols-outlined) {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        width: 100%;
+    }
+    @media (min-width: 768px) { .main-content { padding: 2rem 2.5rem; } }
+
+    /* Sections */
+    .section-card {
+        background-color: var(--surface-container-lowest);
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--border-radius-xl);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* Profile Header */
+    .profile-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+    @media (min-width: 768px) {
+        .profile-header {
+            flex-direction: row;
+            align-items: flex-start;
+        }
+    }
+
+    .profile-avatar-wrapper {
+        position: relative;
+        width: 6rem;
+        height: 6rem;
+        flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+        .profile-avatar-wrapper {
+            width: 8rem;
+            height: 8rem;
+        }
+    }
+
+    .profile-avatar {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--border-radius-full);
+        border: 2px solid var(--outline-variant);
+    }
+
+    .btn-edit-avatar {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        border-radius: var(--border-radius-full);
+        padding: 0.5rem;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        box-shadow: 0 0 0 2px var(--surface-container-lowest);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-edit-avatar:hover {
+        background-color: var(--on-surface-variant);
+    }
+    .btn-edit-avatar .material-symbols-outlined {
+        font-size: 1rem;
+    }
+
+    .profile-info {
+        text-align: center;
+        flex: 1;
+    }
+    @media (min-width: 768px) {
+        .profile-info {
+            text-align: left;
+        }
+    }
+
+    .profile-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.25rem;
+    }
+    @media (min-width: 768px) {
+        .profile-name { font-size: 2rem; letter-spacing: -0.01em; }
+    }
+
+    .profile-email {
+        font-size: 1rem;
+        color: var(--on-surface-variant);
+        margin-bottom: 1rem;
+    }
+
+    .profile-stats {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+    @media (min-width: 768px) {
+        .profile-stats { justify-content: flex-start; }
+    }
+
+    .stat-box {
+        background-color: var(--surface-container);
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius-xl);
+        border: 1px solid var(--outline-variant);
+        text-align: center;
+    }
+    .stat-number {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+    }
+    .stat-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+    }
+
+    .profile-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+        margin-top: 1rem;
+    }
+    @media (min-width: 768px) {
+        .profile-actions {
+            width: auto;
+            margin-top: 0;
+        }
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: center;
+    }
+    @media (min-width: 768px) { .btn { width: auto; } }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: var(--on-primary);
+        border: none;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+        background-color: var(--on-surface-variant);
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+
+    .btn-secondary {
+        background-color: var(--surface-container);
+        color: var(--on-surface);
+        border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+        background-color: var(--surface-container-high);
+    }
+
+    /* Saved Issues */
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .issues-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+        .issues-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+        .issues-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .issue-card {
+        background-color: var(--surface-container-lowest);
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--border-radius-xl);
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        transition: box-shadow 0.2s;
+    }
+    .issue-card:hover {
+        box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+    }
+    .issue-card.expanded {
+        grid-column: 1 / -1;
+    }
+
+    .status-bar {
+        height: 0.25rem;
+        width: 100%;
+    }
+    .status-bar.red { background-color: var(--error); }
+    .status-bar.green { background-color: #16a34a; }
+    .status-bar.yellow { background-color: #eab308; }
+
+    .issue-card-inner {
+        padding: 1rem;
+    }
+    .expanded .issue-card-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    @media (min-width: 768px) {
+        .expanded .issue-card-inner {
+            flex-direction: row;
+        }
+    }
+
+    .issue-content {
+        flex: 1;
+    }
+
+    .issue-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.5rem;
+    }
+
+    .issue-category {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        margin-bottom: 0.25rem;
+    }
+
+    .issue-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+    }
+    .simple-card .issue-title {
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .bookmark-btn {
+        background: none;
+        border: none;
+        color: var(--primary);
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    .bookmark-btn:hover {
+        color: var(--on-surface-variant);
+    }
+
+    .issue-location {
+        font-size: 1rem;
+        color: var(--on-surface-variant);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-bottom: 1rem;
+    }
+    .simple-card .issue-location {
+        font-size: 0.875rem;
+        margin-bottom: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .issue-location .material-symbols-outlined {
+        font-size: 1rem;
+    }
+
+    .issue-desc-box {
+        background-color: var(--surface-container);
+        padding: 0.5rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--outline-variant);
+        margin-bottom: 1rem;
+    }
+    .issue-desc {
+        font-size: 1rem;
+        color: var(--on-surface);
+        line-height: 1.5;
+    }
+
+    .issue-updates {
+        border-top: 1px solid var(--outline-variant);
+        padding-top: 1rem;
+        margin-top: 1rem;
+    }
+    .updates-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+    .update-item {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .update-avatar {
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--border-radius-full);
+        background-color: var(--surface-container-high);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .update-avatar .material-symbols-outlined {
+        font-size: 1rem;
+    }
+    .update-body {
+        background-color: var(--surface-container);
+        padding: 0.5rem;
+        border-radius: var(--border-radius);
+        width: 100%;
+        border: 1px solid var(--outline-variant);
+    }
+    .update-author {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        margin-bottom: 0.25rem;
+    }
+    .update-text {
+        font-size: 0.875rem;
+        color: var(--on-surface);
+    }
+
+    .issue-image-wrapper {
+        width: 100%;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        border: 1px solid var(--outline-variant);
+        flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+        .issue-image-wrapper {
+            width: 33.333%;
+        }
+    }
+    .issue-image {
+        width: 100%;
+        height: 12rem;
+        object-fit: cover;
+    }
+    @media (min-width: 768px) {
+        .issue-image {
+            height: 100%;
+        }
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--border-radius);
+    }
+    .status-badge.green-badge {
+        background-color: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+    }
+    .status-badge.yellow-badge {
+        background-color: #fefce8;
+        color: #854d0e;
+        border: 1px solid #fef08a;
+    }
+    .status-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--border-radius-full);
+    }
+    .status-dot.green { background-color: #16a34a; }
+    .status-dot.yellow { background-color: #eab308; }
+
+    /* About Section */
+    .about-grid {
+        display: grid;
+        gap: 2rem;
+    }
+    @media (min-width: 768px) {
+        .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .about-content-block {
+        margin-bottom: 1rem;
+    }
+    .about-subtitle {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        margin-bottom: 0.5rem;
+    }
+    .about-text {
+        font-size: 1rem;
+        color: var(--on-surface-variant);
+        line-height: 1.5;
+        margin-bottom: 1rem;
+    }
+
+    .legend-box {
+        background-color: var(--surface-container);
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--outline-variant);
+    }
+    .legend-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .legend-dot {
+        width: 1rem;
+        height: 1rem;
+        border-radius: var(--border-radius-full);
+        border: 1px solid var(--outline-variant);
+        flex-shrink: 0;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .legend-dot.green { background-color: #16a34a; }
+    .legend-dot.yellow { background-color: #eab308; }
+    .legend-dot.orange { background-color: #f97316; }
+    .legend-dot.red { background-color: var(--error); }
+    
+    .legend-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--on-surface);
+    }
+    .legend-label.red-text {
+        color: var(--error);
+    }
+    .legend-desc {
+        font-size: 0.875rem;
+        color: var(--on-surface-variant);
+        margin-left: auto;
+    }
+
+    /* Footer */
+    .footer {
+        background-color: var(--surface-container-lowest);
+        border-top: 1px solid var(--outline-variant);
+        padding: 2.5rem 1rem;
+    }
+    @media (min-width: 768px) { .footer { padding: 2.5rem 2.5rem; } }
+
+    .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+    @media (min-width: 768px) {
+        .footer-inner { flex-direction: row; }
+    }
+
+    .footer-brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+    .footer-copy {
+        font-size: 0.875rem;
+        color: var(--on-surface-variant);
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    @media (min-width: 768px) {
+        .footer-links { flex-direction: row; gap: 2rem; }
+    }
+    .footer-link {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--on-surface-variant);
+        text-decoration: underline;
+        transition: color 0.2s;
+    }
+    .footer-link:hover {
+        color: var(--primary);
+    }
+</style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+<div class="header-inner">
+<a class="back-link" href="{{DATA:SCREEN:SCREEN_7}}">
+<span class="material-symbols-outlined">arrow_back</span>
+<span>Profile</span>
+</a>
+</div>
+</header>
+<main class="main-content">
+<!-- Account Header -->
+<section class="section-card profile-header">
+<div class="profile-avatar-wrapper">
+<img class="profile-avatar" data-alt="A clean, professional headshot avatar of a person, well-lit against a pure white background. The aesthetic is modern corporate, maintaining high-contrast minimalism suitable for a civic application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbD5zaFjYhkVcVcvmaRBYY_zojaTT9-SRew7wd7yC_MTGua9tiGFAAS156UY9-6O90Bf_Q13q2djZCZuSSZFU2RF7IwVVrkeJ5WE3AyF-gZL20erJOUQ3cFWdrh0R7WXDAShiBNSpkBkKMfBPvORGjdGpjG4WQzCt1UARmjSEXxvkqQCto4iS4acEvnOWpSHMScnbIYMvyc2pIsrbxS6p70wJ-KVDApn6MShA6RMbiNMfoKTYhwg"/>
+<button class="btn-edit-avatar">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="profile-info">
+<h1 class="profile-name">Alex Johnson</h1>
+<p class="profile-email">alex.j@example.com</p>
+<div class="profile-stats">
+<div class="stat-box">
+<span class="stat-number">7</span>
+<span class="stat-label">Posted</span>
+</div>
+<div class="stat-box">
+<span class="stat-number">12</span>
+<span class="stat-label">Saved</span>
+</div>
+</div>
+</div>
+<div class="profile-actions">
+<button class="btn btn-primary">Edit Profile</button>
+<button class="btn btn-secondary" onclick="window.location.href='{{DATA:SCREEN:SCREEN_4}}'">Log Out</button>
+</div>
+</section>
+<!-- Saved Items Grid -->
+<section style="margin-bottom: 2rem;">
+<h2 class="section-title">
+<span class="material-symbols-outlined">bookmark</span> Saved Issues
+        </h2>
+<div class="issues-grid">
+<!-- Expanded Card -->
+<div class="issue-card expanded">
+<div class="status-bar red"></div>
+<div class="issue-card-inner">
+<div class="issue-content">
+<div class="issue-header">
+<div>
+<h3 class="issue-category">Prolonged Issue</h3>
+<h4 class="issue-title">Pothole on Main St.</h4>
+</div>
+<button class="bookmark-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<p class="issue-location">
+<span class="material-symbols-outlined">location_on</span> 123 Main St, Downtown
+                        </p>
+<div class="issue-desc-box">
+<p class="issue-desc">Massive pothole causing severe traffic delays and vehicle damage. Reported over 3 months ago with no action taken by the city council. Needs immediate attention before winter.</p>
+</div>
+<div class="issue-updates">
+<h5 class="updates-title">Recent Updates (2)</h5>
+<div class="update-item">
+<div class="update-avatar">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="update-body">
+<p class="update-author">City Official - 2 days ago</p>
+<p class="update-text">Scheduled for review next Tuesday.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="issue-image-wrapper">
+<img class="issue-image" data-alt="A photograph of a large, deep pothole in the middle of an asphalt road. The image is stark and realistic, highlighting the poor condition of public infrastructure. The lighting is bright and objective, consistent with a high-contrast minimalist civic reporting platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB_e6YSk_JO1fe84JS5kniYV8o4TOn5KAuMrrCszuy1znZJiYC5pmYu7mH3hFx_EoL0uTJWN5gIFnzi-3ZGNF5NnNsZCaVWJ1zeO9_F7FGTleE8DhAJ3AJVs29L8Dml_MNHS-8nESYdeduNfcKY6HTHZxJ5ZFguE3EhqLQ8qlllhaOUYiEPsOuHFlUzfRRKp6IY_3wZDL0qM5DIa0V-S9zSdyJ01PPluxRYVY5rGNVsVgxCXQbXg"/>
+</div>
+</div>
+</div>
+<!-- Simplified Card 1 -->
+<div class="issue-card simple-card">
+<div class="status-bar green"></div>
+<div class="issue-card-inner">
+<div class="issue-header" style="margin-bottom: 0.5rem;">
+<span class="status-badge green-badge">
+<span class="status-dot green"></span> Solved
+                        </span>
+<button class="bookmark-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 1.25rem;">bookmark</span>
+</button>
+</div>
+<h4 class="issue-title">Broken Streetlight</h4>
+<p class="issue-location">4th Ave &amp; Pine</p>
+</div>
+</div>
+<!-- Simplified Card 2 -->
+<div class="issue-card simple-card">
+<div class="status-bar yellow"></div>
+<div class="issue-card-inner">
+<div class="issue-header" style="margin-bottom: 0.5rem;">
+<span class="status-badge yellow-badge">
+<span class="status-dot yellow"></span> Recent
+                        </span>
+<button class="bookmark-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 1.25rem;">bookmark</span>
+</button>
+</div>
+<h4 class="issue-title">Graffiti on Library</h4>
+<p class="issue-location">Central Library Wall</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="section-card">
+<h2 class="section-title">About CivicPulse</h2>
+<div class="about-grid">
+<div>
+<div class="about-content-block">
+<h3 class="about-subtitle">Our Mission</h3>
+<p class="about-text">
+                        CivicPulse is dedicated to empowering transparency and unwavering accountability in public infrastructure. We believe in providing a clear, objective platform for citizens to report, track, and resolve local issues.
+                    </p>
+</div>
+<div class="about-content-block" style="margin-bottom: 0;">
+<h3 class="about-subtitle">Resolution Logic</h3>
+<p class="about-text" style="margin-bottom: 0;">
+                        Issues are escalated based on community engagement and time unresolved. Our data-driven approach ensures critical infrastructure needs are highlighted clearly to local authorities.
+                    </p>
+</div>
+</div>
+<div class="legend-box">
+<h3 class="about-subtitle" style="margin-bottom: 1rem;">Status Legend</h3>
+<ul class="legend-list">
+<li class="legend-item">
+<span class="legend-dot green"></span>
+<span class="legend-label">Green: Solved</span>
+<span class="legend-desc">Issue closed.</span>
+</li>
+<li class="legend-item">
+<span class="legend-dot yellow"></span>
+<span class="legend-label">Yellow: Recent</span>
+<span class="legend-desc">&lt; 7 days old.</span>
+</li>
+<li class="legend-item">
+<span class="legend-dot orange"></span>
+<span class="legend-label">Orange: Moderate</span>
+<span class="legend-desc">7-30 days old.</span>
+</li>
+<li class="legend-item">
+<span class="legend-dot red"></span>
+<span class="legend-label red-text">Red: Prolonged</span>
+<span class="legend-desc">&gt; 30 days old.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-inner">
+<div>
+<h2 class="footer-brand">CivicPulse</h2>
+<p class="footer-copy">
+                © 2024 CivicPulse. Empowering transparency and accountability in public infrastructure.
+            </p>
+</div>
+<div class="footer-links">
+<a class="footer-link" href="#">Privacy Policy</a>
+<a class="footer-link" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>
